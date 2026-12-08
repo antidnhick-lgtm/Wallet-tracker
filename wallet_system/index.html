@@ -1,0 +1,3505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Personal Money Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#121214" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Money Tracker" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #060d14;
+      --surface: rgba(8,28,44,0.82);
+      --surface-strong: rgba(10,36,56,0.90);
+      --text: #e8f4f8;
+      --muted: #6b9aaf;
+      --success: #00e5a0;
+      --danger: #ff5f7e;
+      --accent: #2f9bff;
+      --accent2: #00d4c8;
+      --glow: rgba(47,155,255,0.18);
+      --glow2: rgba(0,212,200,0.14);
+      --border: rgba(0,212,200,0.13);
+      --border-strong: rgba(47,155,255,0.22);
+      --shadow: 0 24px 80px rgba(0,0,0,0.55);
+      --glass-blur: 12px;
+      --banner-bg: rgba(4,16,26,0.88);
+      --banner-border: rgba(0,212,200,0.12);
+      --fab-bg: linear-gradient(135deg, rgba(0,180,200,0.92), rgba(47,155,255,0.92));
+      --fab-color: #fff;
+      --fab-shadow: 0 8px 32px rgba(47,155,255,0.40), 0 0 0 0.5px rgba(0,212,200,0.35) inset;
+      --fab-shadow-hover: 0 12px 40px rgba(47,155,255,0.58), 0 0 0 0.5px rgba(0,212,200,0.45) inset;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    /* ── Light ── */
+    :root.light {
+      color-scheme: light;
+      --bg: #e8f4f8;
+      --surface: rgba(255,255,255,0.72);
+      --surface-strong: rgba(220,240,248,0.80);
+      --text: #0a2233;
+      --muted: #4a7a93;
+      --success: #00a876;
+      --danger: #e03050;
+      --accent: #1a7fe0;
+      --accent2: #00b4aa;
+      --glow: rgba(26,127,224,0.10);
+      --glow2: rgba(0,180,170,0.08);
+      --border: rgba(0,160,180,0.16);
+      --border-strong: rgba(26,127,224,0.24);
+      --shadow: 0 24px 80px rgba(0,80,120,0.12);
+      --glass-blur: 12px;
+      --banner-bg: rgba(232,244,248,0.90);
+      --banner-border: rgba(0,160,180,0.15);
+      --fab-bg: linear-gradient(135deg, rgba(0,160,180,0.90), rgba(26,127,224,0.90));
+      --fab-color: #fff;
+      --fab-shadow: 0 8px 32px rgba(26,127,224,0.28), 0 0 0 0.5px rgba(0,160,180,0.30) inset;
+      --fab-shadow-hover: 0 12px 40px rgba(26,127,224,0.42), 0 0 0 0.5px rgba(0,160,180,0.40) inset;
+    }
+
+    /* ── Midnight Purple ── */
+    :root.purple {
+      color-scheme: dark;
+      --bg: #0d0814;
+      --surface: rgba(28,12,48,0.84);
+      --surface-strong: rgba(36,16,62,0.92);
+      --text: #ede8f8;
+      --muted: #9b80c4;
+      --success: #a78bfa;
+      --danger: #f472b6;
+      --accent: #c084fc;
+      --accent2: #818cf8;
+      --glow: rgba(192,132,252,0.20);
+      --glow2: rgba(129,140,248,0.16);
+      --border: rgba(129,140,248,0.14);
+      --border-strong: rgba(192,132,252,0.26);
+      --shadow: 0 24px 80px rgba(0,0,0,0.60);
+      --glass-blur: 12px;
+      --banner-bg: rgba(18,8,32,0.90);
+      --banner-border: rgba(129,140,248,0.14);
+      --fab-bg: linear-gradient(135deg, rgba(129,140,248,0.92), rgba(192,132,252,0.92));
+      --fab-color: #fff;
+      --fab-shadow: 0 8px 32px rgba(192,132,252,0.42), 0 0 0 0.5px rgba(129,140,248,0.35) inset;
+      --fab-shadow-hover: 0 12px 40px rgba(192,132,252,0.60), 0 0 0 0.5px rgba(129,140,248,0.45) inset;
+    }
+
+    /* ── Sunset Orange/Red ── */
+    :root.sunset {
+      color-scheme: dark;
+      --bg: #120806;
+      --surface: rgba(40,16,10,0.84);
+      --surface-strong: rgba(52,20,12,0.92);
+      --text: #fdf0e8;
+      --muted: #c4846b;
+      --success: #fbbf24;
+      --danger: #f87171;
+      --accent: #fb923c;
+      --accent2: #f43f5e;
+      --glow: rgba(251,146,60,0.20);
+      --glow2: rgba(244,63,94,0.16);
+      --border: rgba(244,63,94,0.14);
+      --border-strong: rgba(251,146,60,0.28);
+      --shadow: 0 24px 80px rgba(0,0,0,0.60);
+      --glass-blur: 12px;
+      --banner-bg: rgba(24,10,6,0.92);
+      --banner-border: rgba(251,146,60,0.14);
+      --fab-bg: linear-gradient(135deg, rgba(244,63,94,0.92), rgba(251,146,60,0.92));
+      --fab-color: #fff;
+      --fab-shadow: 0 8px 32px rgba(251,146,60,0.42), 0 0 0 0.5px rgba(244,63,94,0.35) inset;
+      --fab-shadow-hover: 0 12px 40px rgba(251,146,60,0.60), 0 0 0 0.5px rgba(244,63,94,0.45) inset;
+    }
+
+    /* ── Forest Green ── */
+    :root.forest {
+      color-scheme: dark;
+      --bg: #060f08;
+      --surface: rgba(8,28,12,0.84);
+      --surface-strong: rgba(10,38,16,0.92);
+      --text: #e8f5ec;
+      --muted: #6aaf82;
+      --success: #34d399;
+      --danger: #f87171;
+      --accent: #4ade80;
+      --accent2: #2dd4bf;
+      --glow: rgba(74,222,128,0.18);
+      --glow2: rgba(45,212,191,0.14);
+      --border: rgba(45,212,191,0.13);
+      --border-strong: rgba(74,222,128,0.24);
+      --shadow: 0 24px 80px rgba(0,0,0,0.55);
+      --glass-blur: 12px;
+      --banner-bg: rgba(4,14,6,0.90);
+      --banner-border: rgba(45,212,191,0.13);
+      --fab-bg: linear-gradient(135deg, rgba(45,212,191,0.92), rgba(74,222,128,0.92));
+      --fab-color: #fff;
+      --fab-shadow: 0 8px 32px rgba(74,222,128,0.40), 0 0 0 0.5px rgba(45,212,191,0.35) inset;
+      --fab-shadow-hover: 0 12px 40px rgba(74,222,128,0.58), 0 0 0 0.5px rgba(45,212,191,0.45) inset;
+    }
+
+    /* ── Rose Gold ── */
+    :root.rosegold {
+      color-scheme: light;
+      --bg: #fdf0f0;
+      --surface: rgba(255,245,245,0.80);
+      --surface-strong: rgba(255,232,232,0.88);
+      --text: #2d1010;
+      --muted: #b07070;
+      --success: #e11d6a;
+      --danger: #dc2626;
+      --accent: #e879a0;
+      --accent2: #f4a0b8;
+      --glow: rgba(232,121,160,0.14);
+      --glow2: rgba(244,160,184,0.10);
+      --border: rgba(232,121,160,0.18);
+      --border-strong: rgba(232,121,160,0.32);
+      --shadow: 0 24px 80px rgba(180,60,80,0.12);
+      --glass-blur: 12px;
+      --banner-bg: rgba(253,240,240,0.93);
+      --banner-border: rgba(232,121,160,0.16);
+      --fab-bg: linear-gradient(135deg, rgba(244,160,184,0.92), rgba(232,121,160,0.92));
+      --fab-color: #fff;
+      --fab-shadow: 0 8px 32px rgba(232,121,160,0.32), 0 0 0 0.5px rgba(244,160,184,0.30) inset;
+      --fab-shadow-hover: 0 12px 40px rgba(232,121,160,0.48), 0 0 0 0.5px rgba(244,160,184,0.40) inset;
+    }
+
+    /* ── Cyberpunk Yellow ── */
+    :root.cyberpunk {
+      color-scheme: dark;
+      --bg: #0a0a04;
+      --surface: rgba(22,22,4,0.86);
+      --surface-strong: rgba(30,30,6,0.94);
+      --text: #fefce0;
+      --muted: #a89f50;
+      --success: #a3e635;
+      --danger: #f43f5e;
+      --accent: #facc15;
+      --accent2: #84cc16;
+      --glow: rgba(250,204,21,0.22);
+      --glow2: rgba(132,204,22,0.16);
+      --border: rgba(250,204,21,0.14);
+      --border-strong: rgba(250,204,21,0.30);
+      --shadow: 0 24px 80px rgba(0,0,0,0.65);
+      --glass-blur: 12px;
+      --banner-bg: rgba(10,10,2,0.94);
+      --banner-border: rgba(250,204,21,0.16);
+      --fab-bg: linear-gradient(135deg, rgba(132,204,22,0.92), rgba(250,204,21,0.96));
+      --fab-color: #0a0a04;
+      --fab-shadow: 0 8px 32px rgba(250,204,21,0.44), 0 0 0 0.5px rgba(132,204,22,0.35) inset;
+      --fab-shadow-hover: 0 12px 40px rgba(250,204,21,0.64), 0 0 0 0.5px rgba(132,204,22,0.45) inset;
+    }
+
+    /* ── Ocean Blue ── */
+    :root.ocean {
+      color-scheme: light;
+      --bg: #e6f2ff;
+      --surface: rgba(255,255,255,0.74);
+      --surface-strong: rgba(210,232,255,0.84);
+      --text: #082040;
+      --muted: #4080b0;
+      --success: #0ea5e9;
+      --danger: #e03050;
+      --accent: #0284c7;
+      --accent2: #06b6d4;
+      --glow: rgba(2,132,199,0.12);
+      --glow2: rgba(6,182,212,0.10);
+      --border: rgba(6,182,212,0.18);
+      --border-strong: rgba(2,132,199,0.28);
+      --shadow: 0 24px 80px rgba(0,80,160,0.12);
+      --glass-blur: 12px;
+      --banner-bg: rgba(230,242,255,0.93);
+      --banner-border: rgba(6,182,212,0.16);
+      --fab-bg: linear-gradient(135deg, rgba(6,182,212,0.92), rgba(2,132,199,0.92));
+      --fab-color: #fff;
+      --fab-shadow: 0 8px 32px rgba(2,132,199,0.30), 0 0 0 0.5px rgba(6,182,212,0.30) inset;
+      --fab-shadow-hover: 0 12px 40px rgba(2,132,199,0.46), 0 0 0 0.5px rgba(6,182,212,0.40) inset;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(0,212,200,0.18), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(47,155,255,0.16), transparent 55%),
+        radial-gradient(ellipse 50% 60% at 50% 90%, rgba(0,100,160,0.20), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: safe center;
+      padding: 24px;
+      padding-top: calc(60px + 24px);
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    :root.light .banner-title-icon {
+      background: linear-gradient(145deg, rgba(220,240,252,0.90), rgba(200,230,248,0.95));
+      border: 1px solid rgba(0,160,180,0.20);
+      box-shadow: 0 0 14px rgba(26,127,224,0.18), 0 0 0 0.5px rgba(0,180,200,0.15) inset;
+    }
+
+    :root.light body {
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(0,180,170,0.14), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(26,127,224,0.12), transparent 55%),
+        radial-gradient(ellipse 50% 60% at 50% 90%, rgba(0,100,160,0.08), transparent 60%),
+        var(--bg);
+    }
+
+    :root.purple body {
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(192,132,252,0.16), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(129,140,248,0.14), transparent 55%),
+        radial-gradient(ellipse 50% 60% at 50% 90%, rgba(80,0,160,0.18), transparent 60%),
+        var(--bg);
+    }
+
+    :root.sunset body {
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(251,146,60,0.16), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(244,63,94,0.14), transparent 55%),
+        radial-gradient(ellipse 50% 60% at 50% 90%, rgba(180,30,10,0.20), transparent 60%),
+        var(--bg);
+    }
+
+    :root.forest body {
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(45,212,191,0.16), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(74,222,128,0.14), transparent 55%),
+        radial-gradient(ellipse 50% 60% at 50% 90%, rgba(0,100,40,0.20), transparent 60%),
+        var(--bg);
+    }
+
+    :root.rosegold body {
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(232,121,160,0.14), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(244,160,184,0.12), transparent 55%),
+        radial-gradient(ellipse 50% 60% at 50% 90%, rgba(200,80,100,0.08), transparent 60%),
+        var(--bg);
+    }
+
+    :root.cyberpunk body {
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(250,204,21,0.16), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(132,204,22,0.12), transparent 55%),
+        radial-gradient(ellipse 50% 60% at 50% 90%, rgba(100,80,0,0.24), transparent 60%),
+        var(--bg);
+    }
+
+    :root.ocean body {
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(6,182,212,0.14), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(2,132,199,0.12), transparent 55%),
+        radial-gradient(ellipse 50% 60% at 50% 90%, rgba(0,80,160,0.08), transparent 60%),
+        var(--bg);
+    }
+
+    /* Light-based themes: fix input backgrounds */
+    :root.rosegold select, :root.rosegold input, :root.rosegold textarea,
+    :root.ocean select, :root.ocean input, :root.ocean textarea {
+      background: rgba(0,0,0,0.03);
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    /* Search input must stay transparent inside its own styled container */
+    :root.rosegold .history-search input,
+    :root.ocean .history-search input,
+    :root.light .history-search input {
+      background: transparent;
+      border: none;
+    }
+
+    :root.rosegold .fab-overlay, :root.ocean .fab-overlay {
+      background: rgba(0,0,0,0.35);
+    }
+
+    /* ── Sticky Top Banner ── */
+    .cat-tabs {
+      display: none;
+    }
+
+    .top-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 60px;
+      background: var(--banner-bg);
+      border-bottom: 1px solid var(--banner-border);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-shadow: 0 1px 24px rgba(0,150,200,0.10);
+    }
+
+    .banner-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .banner-title-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(145deg, rgba(0,30,50,0.70), rgba(4,20,40,0.80));
+      border: 1px solid rgba(0,212,200,0.25);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(47,155,255,0.30), 0 0 0 0.5px rgba(0,212,200,0.20) inset;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .banner-title-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .settings-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+      flex-shrink: 0;
+      padding: 0;
+      gap: 0;
+      line-height: 0;
+    }
+
+    .settings-btn:hover {
+      background: var(--surface);
+      color: var(--text);
+      transform: rotate(30deg);
+    }
+
+    .settings-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ── Settings Drawer ── */
+    .settings-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 90;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .settings-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .settings-drawer {
+      position: fixed;
+      top: 60px;
+      right: 0;
+      width: min(340px, 94vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-bottom-left-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: -8px 8px 40px rgba(0,0,0,0.25);
+      z-index: 95;
+      transform: translateX(110%);
+      transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .settings-overlay.open .settings-drawer {
+      transform: translateX(0);
+    }
+
+    .settings-section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .settings-row-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .settings-row-label svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Theme grid */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .theme-opt {
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--muted);
+      font-size: 0.80rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .theme-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .theme-opt.active {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      box-shadow: 0 0 10px var(--glow), 0 0 0 1px var(--accent) inset;
+    }
+
+    .theme-opt:hover:not(.active) {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .app-shell {
+      width: min(100%, 520px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: var(--shadow), 0 0 0 0.5px var(--border-strong) inset;
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .balance-card {
+      background: var(--surface-strong);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 28px 26px;
+      display: grid;
+      gap: 14px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 0 32px var(--glow), 0 0 0 0.5px var(--border-strong) inset;
+    }
+
+    .balance-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .balance-value {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .update-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .category-card {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .category-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 20px var(--glow2);
+    }
+
+    .category-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .category-title {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .category-amount {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .duotone-icon {
+      display: inline-flex;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .duotone-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .icon {
+      display: inline-flex;
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .balance-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .balance-label .icon {
+      width: 18px;
+      height: 18px;
+      color: var(--success);
+    }
+
+    .balance-value {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .category-note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .category-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    .breakdown-trigger {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .breakdown-trigger:hover {
+      border-color: var(--border-strong);
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-1px);
+    }
+
+    .category-breakdown-preview {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+
+    .total-breakdown-shell {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .total-breakdown-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 10px;
+    }
+
+    .total-breakdown-block .summary-table-title {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .toast-container {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      display: grid;
+      gap: 8px;
+      width: min(420px, calc(100vw - 24px));
+      pointer-events: none;
+    }
+
+    .toast {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(-8px);
+      animation: toast-in 0.22s ease forwards;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    @keyframes toast-in {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .toast.success {
+      border-color: var(--success);
+      background: var(--surface-strong);
+    }
+
+    .toast.error {
+      border-color: var(--danger);
+      background: var(--surface-strong);
+    }
+
+    .total-breakdown-preview {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .breakdown-menu {
+      width: min(420px, 94vw);
+      max-height: min(88vh, 760px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .breakdown-summary {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      margin: 4px 0 14px;
+      padding: 6px 0 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      font-weight: 700;
+      background: linear-gradient(180deg, var(--surface-strong), var(--surface));
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .breakdown-summary strong {
+      color: var(--text);
+      font-size: 1.03rem;
+    }
+
+    .breakdown-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .summary-table,
+    .summary-compact-table {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: linear-gradient(180deg, var(--surface-strong), var(--surface));
+      padding: 10px 12px;
+      box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.03);
+    }
+
+    .summary-table-title {
+      display: block;
+      color: var(--text);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 2px 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .summary-value.match {
+      color: var(--success);
+    }
+    .summary-value.mismatch {
+      color: var(--danger);
+    }
+
+    .summary-row .summary-value {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .summary-compact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      overflow-y: auto;
+      min-height: 0;
+      padding-right: 2px;
+    }
+
+    .breakdown-category-panel {
+      display: grid;
+      gap: 10px;
+    }
+
+    .breakdown-grid-inner {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .breakdown-denom {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface-strong);
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+      box-shadow: inset 0 0 0 0.5px rgba(255,255,255,0.03);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .breakdown-denom.color-1000 { background: rgba(56,189,248,0.18); }
+    .breakdown-denom.color-500 { background: rgba(250,204,21,0.18); }
+    .breakdown-denom.color-200 { background: rgba(74,222,128,0.18); }
+    .breakdown-denom.color-100 { background: rgba(59,130,246,0.18); }
+    .breakdown-denom.color-50 { background: rgba(248,113,113,0.18); }
+    .breakdown-denom.color-20 { background: rgba(248,113,113,0.18); }
+    .breakdown-denom.color-10 { background: rgba(255,255,255,0.12); }
+    .breakdown-denom.color-5 { background: rgba(250,204,21,0.35); }
+    .breakdown-denom.color-1 { background: rgba(255,255,255,0.08); }
+
+    .breakdown-denom-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .breakdown-denom-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .breakdown-denom-actions button {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border-radius: 10px;
+      min-width: 38px;
+      height: 38px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .breakdown-denom-actions button:hover {
+      border-color: var(--border-strong);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .breakdown-denom-count {
+      min-width: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .breakdown-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .breakdown-actions button {
+      flex: 1;
+    }
+
+    .fab-container {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      display: grid;
+      place-items: end;
+      gap: 16px;
+      z-index: 30;
+    }
+
+    .fab-button {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--fab-bg);
+      color: var(--fab-color);
+      box-shadow: var(--fab-shadow);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.3s ease;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .fab-button:hover {
+      transform: scale(1.06);
+      box-shadow: var(--fab-shadow-hover);
+    }
+
+    .fab-icon {
+      width: 26px;
+      height: 26px;
+    }
+
+    .fab-overlay {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+      z-index: 110;
+    }
+
+    .fab-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .fab-menu {
+      position: relative;
+      width: min(100%, 460px);
+      max-width: 460px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 32px;
+      padding: 20px 28px 28px;
+      box-shadow: var(--shadow), 0 0 40px var(--glow);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      transform: scale(0.98);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .fab-close {
+      position: static;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      padding: 0;
+      gap: 0;
+      line-height: 0;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .fab-close svg {
+      display: block;
+    }
+
+    .fab-close:hover {
+      background: var(--surface);
+      transform: scale(1.05);
+    }
+
+    .fab-close svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .fab-overlay.open .fab-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    .fab-menu .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .fab-menu .action-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .edit-title {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .history-section {
+      margin-top: 28px;
+    }
+
+    .history-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0 14px;
+      margin-bottom: 16px;
+    }
+
+    .history-search .icon {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .history-search input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 13px 0;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Scrolling placeholder — slides left to right, then snaps back and loops */
+    @keyframes placeholderScroll {
+      0%   { text-indent: 0px; }
+      60%  { text-indent: -100px; }
+      61%  { text-indent: 0px; }
+      100% { text-indent: 0px; }
+    }
+
+    @media (max-width: 480px) {
+      .history-search input:not(:focus)::placeholder {
+        animation: placeholderScroll 4s linear infinite;
+        overflow: hidden;
+      }
+    }
+
+    .history-search input::placeholder {
+      color: var(--muted);
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .history-header h2 {
+      margin: 0;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .history-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-clear-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,95,126,0.28);
+      border-radius: 999px;
+      background: rgba(255,95,126,0.12);
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .history-clear-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255,95,126,0.18);
+    }
+
+    .history-clear-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .history-item {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      display: grid;
+      gap: 10px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      border-left: 3px solid transparent;
+    }
+    .history-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 16px var(--glow);
+    }
+
+    .history-item.action-add {
+      border-left-color: var(--success);
+    }
+    .history-item.action-add:hover {
+      box-shadow: 0 0 16px rgba(0,229,160,0.14);
+    }
+    .history-item.action-remove {
+      border-left-color: var(--danger);
+    }
+    .history-item.action-remove:hover {
+      box-shadow: 0 0 16px rgba(255,95,126,0.14);
+    }
+
+    .item-amount-add {
+      color: var(--success) !important;
+    }
+    .item-amount-remove {
+      color: var(--danger) !important;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .item-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.98rem;
+    }
+
+    .item-summary strong {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .item-note {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      opacity: 0.92;
+      min-height: 1.2em;
+    }
+
+    .item-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .item-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .item-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .item-btn:hover {
+      background: var(--surface-strong);
+      color: var(--text);
+    }
+
+    .item-btn.danger:hover {
+      color: var(--danger);
+      border-color: rgba(255,107,107,0.4);
+    }
+
+    .history-empty {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 16px;
+      background: var(--surface-strong);
+      border-radius: 18px;
+      border: 1px dashed var(--border);
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    :root.light select,
+    :root.light input,
+    :root.light textarea {
+      background: rgba(0,0,0,0.03);
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 86px;
+    }
+
+    select option {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    :root.light .fab-overlay {
+      background: rgba(0,0,0,0.35);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .action-row button {
+      padding: 12px 14px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    button span {
+      display: inline-flex;
+      width: 20px;
+      height: 20px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-add {
+      background: rgba(0, 210, 120, 0.12);
+      color: #00e5a0;
+      border: 1px solid rgba(0, 210, 120, 0.28);
+      box-shadow: inset 0 1px 0 rgba(0,210,120,0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .btn-add:hover {
+      background: rgba(0, 210, 120, 0.20);
+      border-color: rgba(0, 210, 120, 0.45);
+      box-shadow: 0 0 18px rgba(0,210,120,0.20), inset 0 1px 0 rgba(0,210,120,0.20);
+    }
+
+    .btn-remove {
+      background: rgba(255, 80, 100, 0.10);
+      color: #ff6b8a;
+      border: 1px solid rgba(255, 80, 100, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255,80,100,0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .btn-remove:hover {
+      background: rgba(255, 80, 100, 0.18);
+      border-color: rgba(255, 80, 100, 0.42);
+      box-shadow: 0 0 18px rgba(255,80,100,0.18), inset 0 1px 0 rgba(255,80,100,0.18);
+    }
+
+    /* ── Category pill tabs ── */
+    .cat-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .cat-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .cat-tab:hover {
+      background: rgba(47,155,255,0.08);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .cat-tab.active {
+      background: rgba(47,155,255,0.14);
+      border-color: var(--border-strong);
+      color: var(--text);
+      box-shadow: 0 0 14px var(--glow);
+    }
+
+    .btn-cancel {
+      background: var(--surface-strong);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .confirm-overlay {
+      z-index: 40;
+    }
+
+    .confirm-menu {
+      width: min(100%, 380px);
+      max-width: 380px;
+      text-align: left;
+    }
+
+    .confirm-text {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .feedback {
+      margin-top: 16px;
+      min-height: 20px;
+      color: var(--success);
+      font-size: 0.94rem;
+      line-height: 1.4;
+      opacity: 0.96;
+    }
+
+    .feedback.error {
+      color: var(--danger);
+    }
+
+    /* ── Calculator ── */
+    .amount-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .amount-input-wrap input {
+      padding-right: 48px;
+    }
+
+    .calc-toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      color: inherit;
+      font-weight: normal;
+    }
+
+    .calc-icon-svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+      transition: filter 0.2s ease;
+    }
+
+    .calc-icon-svg circle {
+      fill: var(--muted);
+      transition: fill 0.2s ease, r 0.2s ease;
+    }
+
+    .calc-toggle-btn:hover {
+      border-color: var(--border);
+      background: var(--surface-strong);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .calc-toggle-btn:hover .calc-icon-svg circle {
+      fill: var(--text);
+    }
+
+    .calc-toggle-btn.active {
+      border-color: var(--accent);
+      background: rgba(47,155,255,0.10);
+      box-shadow: 0 0 10px var(--glow);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .calc-toggle-btn.active .calc-icon-svg circle {
+      fill: var(--accent);
+      filter: drop-shadow(0 0 3px var(--accent));
+    }
+
+    .calc-toggle-btn.active .calc-icon-svg {
+      filter: drop-shadow(0 0 4px var(--glow));
+    }
+
+    .calc-panel {
+      background: var(--surface-strong);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.22), 0 0 0 0.5px var(--border-strong) inset;
+      animation: calcSlideIn 0.18s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .calc-panel.open {
+      display: flex;
+    }
+
+    @keyframes calcSlideIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .calc-display-wrap {
+      background: rgba(0,0,0,0.18);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px 8px;
+      text-align: right;
+      min-height: 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    :root.light .calc-display-wrap,
+    :root.rosegold .calc-display-wrap,
+    :root.ocean .calc-display-wrap {
+      background: rgba(0,0,0,0.05);
+    }
+
+    .calc-expr {
+      font-size: 0.78rem;
+      color: var(--muted);
+      min-height: 1em;
+      letter-spacing: 0.02em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .calc-display {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, auto);
+      gap: 7px;
+    }
+
+    .calc-btn {
+      padding: 12px 6px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
+      line-height: 1;
+    }
+
+    .calc-btn:hover {
+      background: var(--surface-strong);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .calc-btn:active {
+      transform: scale(0.94);
+    }
+
+    .calc-op {
+      color: var(--accent);
+      border-color: var(--border-strong);
+      background: rgba(47,155,255,0.07);
+      font-size: 1.1rem;
+    }
+
+    .calc-op:hover {
+      background: rgba(47,155,255,0.14);
+      box-shadow: 0 0 10px var(--glow);
+    }
+
+    /* The + button spans rows 2–3 in column 4 */
+    .calc-plus {
+      grid-column: 4;
+      grid-row: 2 / 4;
+    }
+
+    /* 0 spans 2 columns */
+    .calc-zero {
+      grid-column: 1 / 3;
+    }
+
+    .calc-eq-span {
+      grid-column: 4;
+      grid-row: 4 / 6;
+    }
+
+    .calc-eq {
+      background: linear-gradient(160deg, #00e5a0, #00b87a);
+      color: #003d28;
+      border-color: transparent;
+      font-size: 1.2rem;
+      font-weight: 800;
+      box-shadow: 0 4px 18px rgba(0,229,160,0.35), 0 0 0 1px rgba(0,229,160,0.20) inset;
+      text-shadow: 0 1px 2px rgba(0,80,40,0.18);
+    }
+
+    .calc-eq:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 26px rgba(0,229,160,0.50), 0 0 0 1px rgba(0,229,160,0.30) inset;
+      transform: translateY(-1px);
+    }
+
+    .calc-use-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(47,155,255,0.10);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+      letter-spacing: 0.01em;
+    }
+
+    .calc-use-btn:hover {
+      background: rgba(47,155,255,0.18);
+      box-shadow: 0 0 16px var(--glow);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 540px) {
+      .app-shell {
+        padding: 24px 20px;
+      }
+
+      .category-card {
+        padding: 18px;
+      }
+
+      .category-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .category-amount {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Sticky Top Banner -->
+  <header class="top-banner">
+    <div class="banner-title">
+      <div class="banner-title-icon">
+        <!-- Duotone wallet: teal body + electric blue accents -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Wallet body — teal fill -->
+          <rect x="2" y="6" width="20" height="14" rx="3" fill="#00d4c8" opacity="0.85"/>
+          <!-- Wallet flap / top strip — electric blue -->
+          <rect x="2" y="6" width="20" height="5" rx="2" fill="#2f9bff" opacity="0.90"/>
+          <!-- Coin slot circle — electric blue -->
+          <circle cx="17.5" cy="15" r="1.8" fill="#2f9bff"/>
+          <!-- Card lines — white subtle -->
+          <rect x="5" y="14" width="6" height="1.2" rx="0.6" fill="white" opacity="0.45"/>
+          <rect x="5" y="16.2" width="4" height="1" rx="0.5" fill="white" opacity="0.30"/>
+        </svg>
+      </div>
+      Money Tracker
+    </div>
+    <button class="settings-btn" id="settingsBtn" aria-label="Open settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Settings Overlay + Drawer -->
+  <div class="settings-overlay" id="settingsOverlay" aria-hidden="true">
+    <div class="settings-drawer" id="settingsDrawer">
+      <p class="settings-section-title">Appearance</p>
+      <div class="settings-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
+        <div class="settings-row-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          Theme
+        </div>
+        <div class="theme-grid">
+          <button class="theme-opt" data-theme="dark" aria-label="Dark theme">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#060d14,#2f9bff)"></span>
+            Dark
+          </button>
+          <button class="theme-opt" data-theme="light" aria-label="Light theme">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#e8f4f8,#1a7fe0)"></span>
+            Light
+          </button>
+          <button class="theme-opt" data-theme="purple" aria-label="Midnight Purple theme">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#0d0814,#c084fc)"></span>
+            Purple
+          </button>
+          <button class="theme-opt" data-theme="sunset" aria-label="Sunset theme">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#120806,#fb923c)"></span>
+            Sunset
+          </button>
+          <button class="theme-opt" data-theme="forest" aria-label="Forest Green theme">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#060f08,#4ade80)"></span>
+            Forest
+          </button>
+          <button class="theme-opt" data-theme="rosegold" aria-label="Rose Gold theme">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#fdf0f0,#e879a0)"></span>
+            Rose Gold
+          </button>
+          <button class="theme-opt" data-theme="cyberpunk" aria-label="Cyberpunk theme">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#0a0a04,#facc15)"></span>
+            Cyber
+          </button>
+          <button class="theme-opt" data-theme="ocean" aria-label="Ocean Blue theme">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#e6f2ff,#0284c7)"></span>
+            Ocean
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <section class="header">
+      <div class="title-row">
+        <div>
+          <h1>Money Tracker</h1>
+          <p class="subtitle">Track your cash and coins with instant persistence.</p>
+        </div>
+      </div>
+
+      <div class="balance-card">
+        <div class="balance-label">
+          <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-4.4 0-8 1.3-8 4v4c0 .6.4 1 1 1h14c.6 0 1-.4 1-1v-4c0-2.7-3.6-4-8-4z"></path><path d="M6 12V6c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2v6"></path></svg> Your total balance</span>
+          <span id="balanceStatus">Stable</span>
+        </div>
+        <div class="balance-value" id="totalBalance">$0.00</div>
+        <div class="category-actions">
+          <button type="button" class="breakdown-trigger" id="totalBreakdownButton">Breakdown</button>
+        </div>
+        <div class="update-note" id="lastUpdated">Last updated: Never</div>
+      </div>
+    </section>
+
+    <section class="category-grid">
+      <article class="category-card">
+        <div class="category-head">
+          <p class="category-title">
+            <span class="duotone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                <!-- Banknote outline -->
+                <rect x="1.5" y="6" width="21" height="12" rx="2.2"/>
+                <!-- Corner ovals -->
+                <circle cx="4" cy="9" r="1.3" stroke-width="1.3"/>
+                <circle cx="20" cy="15" r="1.3" stroke-width="1.3"/>
+                <!-- Center ₱ symbol -->
+                <text x="12" y="14.2" text-anchor="middle" fill="currentColor" stroke="none" font-size="6.5" font-weight="700" font-family="sans-serif">₱</text>
+              </svg>
+            </span>
+            Cash
+          </p>
+          <p class="category-amount" id="cashAmount">$0.00</p>
+        </div>
+        
+        <div class="category-actions">
+          <button type="button" class="breakdown-trigger" data-category="cash">Breakdown</button>
+        </div>
+      </article>
+      <article class="category-card">
+        <div class="category-head">
+          <p class="category-title">
+            <span class="duotone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                <!-- Single coin circle -->
+                <circle cx="12" cy="12" r="9"/>
+                <!-- ₱ symbol -->
+                <text x="12" y="15.8" text-anchor="middle" fill="currentColor" stroke="none" font-size="9" font-weight="700" font-family="sans-serif">₱</text>
+              </svg>
+            </span>
+            Coins
+          </p>
+          <p class="category-amount" id="coinsAmount">$0.00</p>
+        </div>
+        
+        <div class="category-actions">
+          <button type="button" class="breakdown-trigger" data-category="coins">Breakdown</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="history-section">
+      <div class="history-header">
+        <h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M12 3l7 8-7 8"></path></svg> Transaction History</h2>
+        <div class="history-header-actions">
+          <span class="subtitle">Latest activity saved locally.</span>
+          <button type="button" class="history-clear-btn" id="clearHistoryBtn" aria-label="Clear transaction history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"></path>
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+            </svg>
+            Clear
+          </button>
+        </div>
+      </div>
+      <div class="history-search">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input type="search" id="historySearch" placeholder="Search history (note, type, amount...)" aria-label="Search transaction history" autocomplete="off" />
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">No history yet. Use the + button to record your first transaction.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="fab-overlay" id="fabOverlay" aria-hidden="true">
+    <div class="fab-menu" id="fabMenu" aria-hidden="true">
+      <div class="menu-header">
+        <span class="menu-title">New Transaction</span>
+        <button type="button" class="fab-close" id="fabClose" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <form id="transactionForm" class="form-grid" autocomplete="off">
+          <!-- hidden select kept for JS compatibility -->
+          <select id="categorySelect" aria-label="Select category" style="display:none">
+            <option value="cash">Notes</option>
+            <option value="coins">Coins</option>
+          </select>
+
+          <div id="message" class="feedback"></div>
+
+          <label>
+            Amount
+            <div class="amount-input-wrap">
+              <input id="amountInput" type="number" step="0.01" min="0" placeholder="Enter amount" />
+              <button type="button" class="calc-toggle-btn" id="calcToggleBtn" aria-label="Open calculator" title="Calculator">
+                <svg class="calc-icon-svg" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- 3×3 numpad dot grid -->
+                  <circle cx="4"  cy="4"  r="1.5"/>
+                  <circle cx="9"  cy="4"  r="1.5"/>
+                  <circle cx="14" cy="4"  r="1.5"/>
+                  <circle cx="4"  cy="9"  r="1.5"/>
+                  <circle cx="9"  cy="9"  r="1.5"/>
+                  <circle cx="14" cy="9"  r="1.5"/>
+                  <circle cx="4"  cy="14" r="1.5"/>
+                  <circle cx="9"  cy="14" r="1.5"/>
+                  <circle cx="14" cy="14" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </label>
+          <!-- Inline Calculator Panel -->
+          <div class="calc-panel" id="calcPanel" aria-hidden="true">
+            <div class="calc-display-wrap">
+              <div class="calc-expr" id="calcExpr"></div>
+              <div class="calc-display" id="calcDisplay">0</div>
+            </div>
+            <div class="calc-grid">
+              <button type="button" class="calc-btn calc-op" data-calc="clear">C</button>
+              <button type="button" class="calc-btn calc-op" data-calc="÷">÷</button>
+              <button type="button" class="calc-btn calc-op" data-calc="×">×</button>
+              <button type="button" class="calc-btn calc-op" data-calc="−">−</button>
+
+              <button type="button" class="calc-btn" data-calc="7">7</button>
+              <button type="button" class="calc-btn" data-calc="8">8</button>
+              <button type="button" class="calc-btn" data-calc="9">9</button>
+              <button type="button" class="calc-btn calc-op calc-plus" data-calc="+">+</button>
+
+              <button type="button" class="calc-btn" data-calc="4">4</button>
+              <button type="button" class="calc-btn" data-calc="5">5</button>
+              <button type="button" class="calc-btn" data-calc="6">6</button>
+
+              <button type="button" class="calc-btn" data-calc="1">1</button>
+              <button type="button" class="calc-btn" data-calc="2">2</button>
+              <button type="button" class="calc-btn" data-calc="3">3</button>
+              <button type="button" class="calc-btn calc-eq calc-eq-span" data-calc="=">=</button>
+
+              <button type="button" class="calc-btn calc-zero" data-calc="0">0</button>
+              <button type="button" class="calc-btn" data-calc=".">.</button>
+            </div>
+            <button type="button" class="calc-use-btn" id="calcUseBtn">Use Result →</button>
+          </div>
+
+          <label>
+            Note
+            <textarea id="noteInput" placeholder="Add a short note (optional)"></textarea>
+          </label>
+
+          <div class="action-row">
+            <button type="button" class="btn-add" id="addButton"><span>+</span> Add</button>
+            <button type="button" class="btn-remove" id="decreaseButton"><span>−</span> Decrease</button>
+          </div>
+        </form>
+    </div>
+  </div>
+
+  <div class="fab-container">
+    <button type="button" class="fab-button" id="fabButton" aria-label="Open transaction actions">
+      <svg class="fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14"></path>
+        <path d="M5 12h14"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="fab-overlay" id="editOverlay" aria-hidden="true">
+    <div class="fab-menu" id="editMenu" aria-hidden="true">
+      <div class="menu-header">
+        <span class="menu-title">Edit Transaction</span>
+        <button type="button" class="fab-close" id="editClose" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <form id="editForm" class="form-grid" autocomplete="off">
+        <!-- title moved to menu-header -->
+
+        <label>
+          Direction
+          <select id="editAction" aria-label="Select direction">
+            <option value="add">Add (+)</option>
+            <option value="remove">Decrease (−)</option>
+          </select>
+        </label>
+
+        <label>
+          Amount
+          <input id="editAmount" type="number" step="0.01" min="0" placeholder="Enter amount" />
+        </label>
+
+        <label>
+          Note
+          <textarea id="editNote" placeholder="Add a short note (optional)"></textarea>
+        </label>
+
+        <div class="action-row">
+          <button type="button" class="btn-add" id="editSave"><span>✓</span> Save</button>
+          <button type="button" class="btn-remove" id="editDelete"><span>🗑</span> Delete</button>
+        </div>
+
+        <div id="editMessage" class="feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="fab-overlay confirm-overlay" id="confirmOverlay" aria-hidden="true">
+    <div class="fab-menu confirm-menu" id="confirmMenu" aria-hidden="true">
+      <h3 class="edit-title">Delete transaction?</h3>
+      <p class="confirm-text">This will remove the entry and undo its effect on your balance.</p>
+      <div class="action-row">
+        <button type="button" class="btn-cancel" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn-remove" id="confirmDelete"><span>🗑</span> Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post-add confirmation overlay -->
+  <div class="fab-overlay" id="postAddOverlay" aria-hidden="true">
+    <div class="fab-menu confirm-menu" id="postAddMenu" aria-hidden="true">
+      <h3 class="edit-title">Transaction saved</h3>
+      <p class="confirm-text" id="postAddText">Your transaction was saved successfully.</p>
+      <div class="action-row">
+        <button type="button" class="btn-add" id="postAddNew">Add new transaction</button>
+        <button type="button" class="btn-cancel" id="postAddClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="fab-overlay" id="breakdownOverlay" aria-hidden="true">
+    <div class="fab-menu breakdown-menu" id="breakdownMenu" aria-hidden="true">
+      <div class="menu-header">
+        <span class="menu-title" id="breakdownTitle">Breakdown</span>
+        <button type="button" class="fab-close" id="breakdownClose" aria-label="Close breakdown">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="breakdown-choice-panel" id="breakdownChoicePanel" style="display: none;">
+        <div class="breakdown-choice-title">Choose a breakdown type</div>
+        <div class="breakdown-choice-buttons">
+          <button type="button" class="btn-add" id="cashBreakdownChoice">Cash</button>
+          <button type="button" class="btn-remove" id="coinsBreakdownChoice">Coins</button>
+        </div>
+      </div>
+      <div class="breakdown-summary" id="breakdownSummary"></div>
+      <div class="breakdown-grid" id="breakdownGrid"></div>
+      <div class="breakdown-actions">
+        <button type="button" class="btn-add" id="breakdownFinalize">Finalize</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'personalMoneyTrackerData';
+    const CASH_DENOMINATIONS = [1000, 500, 200, 100, 50, 20];
+    const COIN_DENOMINATIONS = [20, 10, 5, 1];
+    const NO_BREAKDOWN = Object.freeze({
+      cash: Object.fromEntries(CASH_DENOMINATIONS.map((denom) => [denom, 0])),
+      coins: Object.fromEntries(COIN_DENOMINATIONS.map((denom) => [denom, 0])),
+    });
+
+    const state = {
+      cash: 0,
+      coins: 0,
+      lastUpdated: null,
+      transactions: [],
+      breakdown: {
+        cash: { ...NO_BREAKDOWN.cash },
+        coins: { ...NO_BREAKDOWN.coins },
+      },
+    };
+
+    const totalBalanceEl = document.getElementById('totalBalance');
+    const cashAmountEl = document.getElementById('cashAmount');
+    const coinsAmountEl = document.getElementById('coinsAmount');
+    const messageEl = document.getElementById('message');
+    const toastContainer = document.getElementById('toastContainer');
+    const amountInput = document.getElementById('amountInput');
+    const noteInput = document.getElementById('noteInput');
+    const categorySelect = document.getElementById('categorySelect');
+    const addButton = document.getElementById('addButton');
+    const decreaseButton = document.getElementById('decreaseButton');
+    const balanceStatusEl = document.getElementById('balanceStatus');
+    const fabButton = document.getElementById('fabButton');
+    const fabMenu = document.getElementById('fabMenu');
+    const fabOverlay = document.getElementById('fabOverlay');
+    const fabClose = document.getElementById('fabClose');
+    const lastUpdatedEl = document.getElementById('lastUpdated');
+    const historyList = document.getElementById('historyList');
+    const historySearch = document.getElementById('historySearch');
+    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+    const editOverlay = document.getElementById('editOverlay');
+    const editMenu = document.getElementById('editMenu');
+    const editClose = document.getElementById('editClose');
+    const editCategory = document.getElementById('editCategory');
+    const editAction = document.getElementById('editAction');
+    const editAmount = document.getElementById('editAmount');
+    const editNote = document.getElementById('editNote');
+    const editSave = document.getElementById('editSave');
+    const editDelete = document.getElementById('editDelete');
+    const editMessage = document.getElementById('editMessage');
+    const confirmOverlay = document.getElementById('confirmOverlay');
+    const confirmMenu = document.getElementById('confirmMenu');
+    const confirmCancel = document.getElementById('confirmCancel');
+    const confirmDelete = document.getElementById('confirmDelete');
+    const breakdownOverlay = document.getElementById('breakdownOverlay');
+    const breakdownMenu = document.getElementById('breakdownMenu');
+    const breakdownTitle = document.getElementById('breakdownTitle');
+    const breakdownSummary = document.getElementById('breakdownSummary');
+    const breakdownGrid = document.getElementById('breakdownGrid');
+    const breakdownClose = document.getElementById('breakdownClose');
+    const breakdownFinalize = document.getElementById('breakdownFinalize');
+    const categoryBreakdownButtons = Array.from(document.querySelectorAll('.category-card .breakdown-trigger'));
+    const totalBreakdownButton = document.getElementById('totalBreakdownButton');
+
+    const postAddOverlay = document.getElementById('postAddOverlay');
+    const postAddMenu = document.getElementById('postAddMenu');
+    const postAddText = document.getElementById('postAddText');
+    const postAddNewBtn = document.getElementById('postAddNew');
+    const postAddCloseBtn = document.getElementById('postAddClose');
+
+    let editingId = null;
+    let pendingDeleteId = null;
+    let activeBreakdownCategory = 'cash';
+    let activeBreakdownMode = 'view';
+    let pendingTransaction = null;
+    let workingBreakdown = null;
+    let activeBreakdownContext = null;
+    let activeBreakdownSource = null;
+    let workingBreakdowns = {
+      cash: emptyBreakdownFor('cash'),
+      coins: emptyBreakdownFor('coins'),
+    };
+    const DENOMINATION_COLORS = {
+      1000: 'color-1000',
+      500: 'color-500',
+      200: 'color-200',
+      100: 'color-100',
+      50: 'color-50',
+      20: 'color-20',
+      10: 'color-10',
+      5: 'color-5',
+      1: 'color-1',
+    };
+
+    function genId() {
+      if (window.crypto && crypto.randomUUID) {
+        return crypto.randomUUID();
+      }
+      return 'tx-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+    }
+
+    function effectOf(transaction) {
+      const amount = Number(transaction.amount) || 0;
+      return transaction.action === 'add' ? amount : -amount;
+    }
+
+    function balanceKey(category) {
+      return category === 'coins' ? 'coins' : 'cash';
+    }
+
+    function formatCurrency(value) {
+      return new Intl.NumberFormat('en-PH', {
+        style: 'currency',
+        currency: 'PHP',
+        maximumFractionDigits: 2,
+      }).format(value);
+    }
+
+    function emptyBreakdownFor(category) {
+      return Object.fromEntries(getDenominationsForCategory(category).map((denom) => [denom, 0]));
+    }
+
+    function sumBreakdownCategoryTotals(breakdown, category) {
+      return getDenominationsForCategory(category).reduce((sum, denom) => sum + (Number(breakdown?.[denom]) || 0) * denom, 0);
+    }
+
+    function getBreakdownTotals(breakdown) {
+      const cashBreakdown = breakdown?.cash || {};
+      const coinsBreakdown = breakdown?.coins || {};
+      return {
+        cash: sumBreakdownCategoryTotals(cashBreakdown, 'cash'),
+        coins: sumBreakdownCategoryTotals(coinsBreakdown, 'coins'),
+      };
+    }
+
+    function rebuildBreakdownFromTransactions() {
+      state.breakdown.cash = emptyBreakdownFor('cash');
+      state.breakdown.coins = emptyBreakdownFor('coins');
+      state.transactions.forEach((transaction) => {
+        const breakdown = transaction.breakdown || {};
+        if (breakdown.cash) {
+          getDenominationsForCategory('cash').forEach((denom) => {
+            state.breakdown.cash[denom] += Number(breakdown.cash[denom] || 0);
+          });
+        }
+        if (breakdown.coins) {
+          getDenominationsForCategory('coins').forEach((denom) => {
+            state.breakdown.coins[denom] += Number(breakdown.coins[denom] || 0);
+          });
+        }
+      });
+    }
+
+    function isLegacyDemoSeed(parsed) {
+      if (!parsed || typeof parsed.cash !== 'number' || typeof parsed.coins !== 'number') {
+        return false;
+      }
+
+      const cashZeroed = Object.values(parsed.breakdown?.cash || {}).every((value) => Number(value) === 0);
+      const coinsZeroed = Object.values(parsed.breakdown?.coins || {}).every((value) => Number(value) === 0);
+
+      return (
+        parsed.cash === 1000 &&
+        parsed.coins === 0 &&
+        Array.isArray(parsed.transactions) &&
+        parsed.transactions.length === 0 &&
+        cashZeroed &&
+        coinsZeroed
+      );
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        return;
+      }
+      try {
+        const parsed = JSON.parse(saved);
+
+        if (isLegacyDemoSeed(parsed)) {
+          state.cash = 0;
+          state.coins = 0;
+          state.lastUpdated = null;
+          state.transactions = [];
+          state.breakdown = {
+            cash: { ...NO_BREAKDOWN.cash },
+            coins: { ...NO_BREAKDOWN.coins },
+          };
+          saveState();
+          return;
+        }
+
+        if (typeof parsed.cash === 'number' && typeof parsed.coins === 'number') {
+          state.cash = parsed.cash;
+          state.coins = parsed.coins;
+        }
+        if (typeof parsed.lastUpdated === 'string') {
+          state.lastUpdated = parsed.lastUpdated;
+        }
+        if (Array.isArray(parsed.transactions)) {
+          state.transactions = parsed.transactions.map((transaction) => ({
+            ...transaction,
+            id: transaction.id || genId(),
+          }));
+        }
+        if (parsed.breakdown && parsed.breakdown.cash && parsed.breakdown.coins) {
+          state.breakdown = {
+            cash: { ...state.breakdown.cash, ...parsed.breakdown.cash },
+            coins: { ...state.breakdown.coins, ...parsed.breakdown.coins },
+          };
+        }
+        rebuildBreakdownFromTransactions();
+      } catch (error) {
+        console.warn('Unable to parse saved money data:', error);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getTotal() {
+      return state.cash + state.coins;
+    }
+
+    function getDenominationsForCategory(category) {
+      return category === 'coins' ? COIN_DENOMINATIONS : CASH_DENOMINATIONS;
+    }
+
+    function getBreakdownAmount(category) {
+      return getDenominationsForCategory(category).reduce((sum, denom) => sum + (state.breakdown[category][denom] || 0) * denom, 0);
+    }
+
+    function cloneBreakdown(category, source = null) {
+      const selected = source || state.breakdown[category] || emptyBreakdownFor(category);
+      return Object.fromEntries(getDenominationsForCategory(category).map((denom) => [denom, Number(selected[denom] || 0)]));
+    }
+
+    function resetWorkingBreakdowns() {
+      workingBreakdowns = {
+        cash: emptyBreakdownFor('cash'),
+        coins: emptyBreakdownFor('coins'),
+      };
+    }
+
+    function cloneNestedBreakdown(source = null) {
+      return {
+        cash: cloneBreakdown('cash', source?.cash || null),
+        coins: cloneBreakdown('coins', source?.coins || null),
+      };
+    }
+
+    function getBreakdownText(category) {
+      const breakdown = state.breakdown[category];
+      const items = getDenominationsForCategory(category).map((denom) => `${denom}: ${breakdown[denom] || 0}`).join(' • ');
+      return items;
+    }
+
+    function getNestedBreakdownText(breakdown) {
+      const cashParts = getDenominationsForCategory('cash').map((denom) => `${denom}: ${breakdown?.cash?.[denom] || 0}`).join(' • ');
+      const coinsParts = getDenominationsForCategory('coins').map((denom) => `${denom}: ${breakdown?.coins?.[denom] || 0}`).join(' • ');
+      return `Cash: ${cashParts} | Coins: ${coinsParts}`;
+    }
+
+    function formatDate(timestamp) {
+      return new Intl.DateTimeFormat('en-US', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }).format(new Date(timestamp));
+    }
+
+    function transactionMatches(transaction, query) {
+      if (!query) {
+        return true;
+      }
+      const fields = [
+        transaction.category === 'cash' ? 'notes' : 'coins',
+        transaction.action === 'add' ? 'added add' : 'decreased decrease remove',
+        formatCurrency(transaction.amount),
+        String(transaction.amount),
+        transaction.note || '',
+        formatDate(transaction.date),
+      ];
+      return fields.join(' ').toLowerCase().includes(query);
+    }
+
+    function clearAllHistory() {
+      const hasData = state.transactions.length > 0 || state.cash !== 0 || state.coins !== 0;
+      if (!hasData) {
+        return;
+      }
+
+      const confirmed = window.confirm('Clear all transaction history? This will reset your balance to $0.00.');
+      if (!confirmed) {
+        return;
+      }
+
+      state.cash = 0;
+      state.coins = 0;
+      state.lastUpdated = null;
+      state.transactions = [];
+      state.breakdown = {
+        cash: { ...NO_BREAKDOWN.cash },
+        coins: { ...NO_BREAKDOWN.coins },
+      };
+      historySearch.value = '';
+      saveState();
+      updateDisplay({ text: 'Progress: history cleared successfully.', type: 'success' });
+    }
+
+    function renderHistory() {
+      historyList.innerHTML = '';
+
+      if (!state.transactions.length) {
+        historyList.innerHTML = '<div class="history-empty">No history yet. Use the + button to record your first transaction.</div>';
+        return;
+      }
+
+      const query = (historySearch.value || '').trim().toLowerCase();
+      const matches = state.transactions.filter((transaction) => transactionMatches(transaction, query));
+
+      if (!matches.length) {
+        historyList.innerHTML = `<div class="history-empty">No transactions match “${query}”.</div>`;
+        return;
+      }
+
+      matches.forEach((transaction) => {
+        const item = document.createElement('article');
+        item.className = `history-item action-${transaction.action}`;
+
+        const header = document.createElement('div');
+        header.className = 'item-header';
+        header.innerHTML = `<span>${transaction.category === 'cash' ? 'Cash' : 'Coins'}</span><span>${formatDate(transaction.date)}</span>`;
+
+        const summary = document.createElement('div');
+        summary.className = 'item-summary';
+        summary.innerHTML = `<strong class="item-amount-${transaction.action}">${transaction.action === 'add' ? '+' : '−'}${formatCurrency(transaction.amount)}</strong><span>${transaction.action === 'add' ? 'Added' : 'Decreased'}</span>`;
+
+        const note = document.createElement('p');
+        note.className = 'item-note';
+        note.textContent = transaction.note ? transaction.note : 'No note provided.';
+
+        const actions = document.createElement('div');
+        actions.className = 'item-actions';
+
+        const breakdownBtn = document.createElement('button');
+        breakdownBtn.type = 'button';
+        breakdownBtn.className = 'item-btn';
+        breakdownBtn.textContent = 'Breakdown';
+        breakdownBtn.addEventListener('click', () => openCombinedBreakdownView('history', transaction));
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'item-btn';
+        editBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg> Edit';
+        editBtn.addEventListener('click', () => openEditModal(transaction.id));
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'item-btn danger';
+        deleteBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg> Delete';
+        deleteBtn.addEventListener('click', () => deleteTransaction(transaction.id));
+
+        actions.append(breakdownBtn, editBtn, deleteBtn);
+
+        item.append(header, summary, note, actions);
+        historyList.appendChild(item);
+      });
+    }
+
+    function renderReadOnlyCombinedBreakdown(breakdown) {
+      breakdownGrid.innerHTML = '';
+      const categories = [
+        { key: 'cash', label: 'Cash breakdown' },
+        { key: 'coins', label: 'Coins breakdown' },
+      ];
+
+      categories.forEach(({ key, label }) => {
+        const panel = document.createElement('div');
+        panel.className = 'breakdown-category-panel';
+        panel.innerHTML = `<div class="breakdown-choice-title">${label}</div>`;
+
+        const grid = document.createElement('div');
+        grid.className = 'breakdown-grid-inner';
+        getDenominationsForCategory(key).forEach((denom) => {
+          const row = document.createElement('div');
+          row.className = `breakdown-denom ${DENOMINATION_COLORS[denom] || ''}`;
+          row.innerHTML = `
+            <div class="breakdown-denom-head">
+              <span>${denom}</span>
+              <span class="breakdown-denom-count">${breakdown?.[key]?.[denom] || 0}</span>
+            </div>
+          `;
+          grid.appendChild(row);
+        });
+
+        panel.appendChild(grid);
+        breakdownGrid.appendChild(panel);
+      });
+    }
+
+    function openCombinedBreakdownView(kind = 'balance', source = null) {
+      activeBreakdownCategory = null;
+      activeBreakdownMode = 'view';
+      activeBreakdownContext = kind;
+      activeBreakdownSource = source;
+      pendingTransaction = null;
+      workingBreakdown = null;
+      resetWorkingBreakdowns();
+      breakdownChoicePanel.style.display = 'none';
+      breakdownFinalize.style.display = 'none';
+      breakdownTitle.textContent = kind === 'history' ? 'History breakdown' : 'Total balance breakdown';
+      breakdownSummary.innerHTML = kind === 'history'
+        ? '<strong>Transaction</strong> breakdown detail is shown below.'
+        : '<strong>Total balance</strong> breakdown detail is shown below.';
+
+      const selectedBreakdown = kind === 'history'
+        ? (source?.breakdown || { cash: emptyBreakdownFor('cash'), coins: emptyBreakdownFor('coins') })
+        : state.breakdown;
+
+      renderReadOnlyCombinedBreakdown(selectedBreakdown);
+      breakdownOverlay.classList.add('open');
+      breakdownOverlay.setAttribute('aria-hidden', 'false');
+      breakdownMenu.setAttribute('aria-hidden', 'false');
+    }
+
+    function showToast(text, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = text;
+      toastContainer.appendChild(toast);
+      window.setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        window.setTimeout(() => toast.remove(), 180);
+      }, 2400);
+    }
+
+    function updateDisplay(feedback = '') {
+      totalBalanceEl.textContent = formatCurrency(getTotal());
+      cashAmountEl.textContent = formatCurrency(state.cash);
+      coinsAmountEl.textContent = formatCurrency(state.coins);
+      lastUpdatedEl.textContent = state.lastUpdated
+        ? `Last updated: ${formatDate(state.lastUpdated)}`
+        : 'Last updated: Never';
+
+      renderHistory();
+
+      if (getTotal() >= 0) {
+        balanceStatusEl.textContent = 'NHICK';
+      } else {
+        balanceStatusEl.textContent = 'Below zero';
+      }
+
+      if (feedback) {
+        showToast(feedback.text, feedback.type === 'error' ? 'error' : 'success');
+      }
+    }
+
+    function clearMessage() {
+      if (messageEl) {
+        messageEl.textContent = '';
+        messageEl.classList.remove('error');
+      }
+    }
+
+    function canRepresentAmount(category, amount) {
+      const denominations = getDenominationsForCategory(category);
+      const total = Math.round(amount);
+      if (!Number.isInteger(amount) || total < 0) {
+        return false;
+      }
+
+      const reachable = new Array(total + 1).fill(false);
+      reachable[0] = true;
+
+      for (let current = 1; current <= total; current += 1) {
+        for (const denom of denominations) {
+          if (current >= denom && reachable[current - denom]) {
+            reachable[current] = true;
+            break;
+          }
+        }
+      }
+
+      return reachable[total];
+    }
+
+    function validateInput(value, category = null) {
+      if (value === '' || value === undefined || value === null) {
+        return { valid: false, message: 'Enter an amount before updating.' };
+      }
+      const amount = Number(value);
+      if (Number.isNaN(amount) || amount <= 0) {
+        return { valid: false, message: 'Amount must be a positive number.' };
+      }
+      if (!Number.isInteger(amount)) {
+        return { valid: false, message: 'Amount must be a whole number matching the available denomination set.' };
+      }
+      if (category && !canRepresentAmount(category, amount)) {
+        return {
+          valid: false,
+          message: `That ${category === 'cash' ? 'cash' : 'coin'} amount cannot be fully represented with the allowed denominations.`,
+        };
+      }
+      return { valid: true, amount };
+    }
+
+    function updateValue(action) {
+      const rawValue = amountInput.value.trim();
+      const rawNote = noteInput.value.trim();
+      const { valid, amount, message } = validateInput(rawValue);
+      if (!valid) {
+        amountInput.value = '0';
+        updateDisplay({ text: message, type: 'error' });
+        return;
+      }
+
+      pendingTransaction = {
+        action,
+        amount: Number(amount.toFixed(2)),
+        note: rawNote,
+      };
+      activeBreakdownCategory = null;
+      activeBreakdownMode = 'choice';
+      openBreakdown(null, amount, action);
+    }
+
+    function renderCombinedBreakdownEditor() {
+      breakdownGrid.innerHTML = '';
+      const categories = [
+        { key: 'cash', label: 'Cash breakdown' },
+        { key: 'coins', label: 'Coins breakdown' },
+      ];
+
+      categories.forEach(({ key, label }) => {
+        const panel = document.createElement('div');
+        panel.className = 'breakdown-category-panel';
+        const breakdown = workingBreakdowns[key];
+        panel.innerHTML = `<div class="breakdown-choice-title">${label}</div>`;
+
+        const grid = document.createElement('div');
+        grid.className = 'breakdown-grid-inner';
+        getDenominationsForCategory(key).forEach((denom) => {
+          const row = document.createElement('div');
+          row.className = `breakdown-denom ${DENOMINATION_COLORS[denom] || ''}`;
+          row.innerHTML = `
+            <div class="breakdown-denom-head">
+              <span>${denom}</span>
+              <span class="breakdown-denom-count">${breakdown[denom] || 0}</span>
+            </div>
+            <div class="breakdown-denom-actions">
+              <button type="button" data-category="${key}" data-denom="${denom}" data-step="-1">−</button>
+              <button type="button" data-category="${key}" data-denom="${denom}" data-step="1">+</button>
+            </div>
+          `;
+          grid.appendChild(row);
+        });
+
+        panel.appendChild(grid);
+        breakdownGrid.appendChild(panel);
+      });
+
+      const buttons = breakdownGrid.querySelectorAll('[data-step]');
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const category = button.dataset.category;
+          const denom = Number(button.dataset.denom);
+          const step = Number(button.dataset.step);
+          const nextValue = Math.max(0, (workingBreakdowns[category][denom] || 0) + step);
+          workingBreakdowns[category][denom] = nextValue;
+          renderCombinedBreakdownEditor();
+          updateBreakdownSummary();
+        });
+      });
+
+      breakdownFinalize.style.display = 'inline-flex';
+      breakdownFinalize.textContent = 'Finalize';
+    }
+
+    function renderBreakdownGrid(category, mode = 'view') {
+      breakdownGrid.innerHTML = '';
+      const breakdown = mode === 'edit' ? workingBreakdown : state.breakdown[category];
+      const denominations = getDenominationsForCategory(category);
+      denominations.forEach((denom) => {
+        const row = document.createElement('div');
+        row.className = `breakdown-denom ${DENOMINATION_COLORS[denom] || ''}`;
+        row.innerHTML = `
+          <div class="breakdown-denom-head">
+            <span>${denom}</span>
+            <span class="breakdown-denom-count">${breakdown[denom] || 0}</span>
+          </div>
+          ${mode === 'edit' ? `
+            <div class="breakdown-denom-actions">
+              <button type="button" data-denom="${denom}" data-step="-1">−</button>
+              <button type="button" data-denom="${denom}" data-step="1">+</button>
+            </div>` : ''}
+        `;
+        breakdownGrid.appendChild(row);
+      });
+
+      if (mode === 'edit') {
+        const buttons = breakdownGrid.querySelectorAll('[data-step]');
+        buttons.forEach((button) => {
+          button.addEventListener('click', () => {
+            const denom = Number(button.dataset.denom);
+            const step = Number(button.dataset.step);
+            const triple = mode === 'edit' ? workingBreakdown : state.breakdown[category];
+            const nextValue = Math.max(0, (triple[denom] || 0) + step);
+            triple[denom] = nextValue;
+            renderBreakdownGrid(category, mode);
+            updateBreakdownSummary(category);
+          });
+        });
+        breakdownFinalize.style.display = 'inline-flex';
+        breakdownFinalize.textContent = 'Finalize';
+      } else {
+        breakdownFinalize.style.display = 'none';
+      }
+    }
+
+    function updateBreakdownSummary(category = null) {
+      if (activeBreakdownMode === 'choice' || category === null) {
+        const cashTotal = sumBreakdownCategoryTotals(workingBreakdowns.cash, 'cash');
+        const coinsTotal = sumBreakdownCategoryTotals(workingBreakdowns.coins, 'coins');
+        const requested = Number(pendingTransaction?.amount || 0);
+        const selectedTotal = cashTotal + coinsTotal;
+        const matchClass = selectedTotal === requested ? 'match' : 'mismatch';
+
+        breakdownSummary.innerHTML = `
+          <div class="breakdown-summary-grid">
+            <div class="summary-table">
+              <span class="summary-table-title">Request total</span>
+              <div class="summary-row">
+                <span class="summary-label">Requested</span>
+                <span class="summary-value">${formatCurrency(requested)}</span>
+              </div>
+            </div>
+            <div class="summary-table">
+              <span class="summary-table-title">Total selected</span>
+              <div class="summary-row">
+                <span class="summary-label">Combined</span>
+                <span class="summary-value ${matchClass}">${formatCurrency(selectedTotal)}</span>
+              </div>
+            </div>
+          </div>
+          <div class="summary-compact-grid">
+            <div class="summary-compact-table">
+              <span class="summary-table-title">Selected cash</span>
+              <div class="summary-row">
+                <span class="summary-label">Cash total</span>
+                <span class="summary-value">${formatCurrency(cashTotal)}</span>
+              </div>
+            </div>
+            <div class="summary-compact-table">
+              <span class="summary-table-title">Selected coins</span>
+              <div class="summary-row">
+                <span class="summary-label">Coins total</span>
+                <span class="summary-value">${formatCurrency(coinsTotal)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        breakdownTitle.textContent = 'Cash & Coins breakdown';
+        return;
+      }
+
+      const breakdown = activeBreakdownMode === 'edit' ? workingBreakdown : state.breakdown[category];
+      const total = getDenominationsForCategory(category).reduce((sum, denom) => sum + (breakdown[denom] || 0) * denom, 0);
+      const label = category === 'coins' ? 'Coins' : 'Cash';
+      if (pendingTransaction && pendingTransaction.category === category) {
+        const requested = Number(pendingTransaction.amount || 0);
+        breakdownSummary.innerHTML = `<strong>${label}</strong> requested <strong>${formatCurrency(requested)}</strong>. Selected denominations total <strong>${formatCurrency(total)}</strong>.`;
+      } else {
+        breakdownSummary.innerHTML = `<strong>${label}</strong> stored total <strong>${formatCurrency(total)}</strong>.`;
+      }
+      breakdownTitle.textContent = `${label} breakdown`;
+    }
+
+    function openBreakdown(category, amount = null, action = null) {
+      if (category === null && amount !== null) {
+        pendingTransaction = {
+          action,
+          amount: Number(amount.toFixed(2)),
+          note: noteInput.value.trim(),
+        };
+        workingBreakdown = null;
+        resetWorkingBreakdowns();
+        activeBreakdownCategory = null;
+        activeBreakdownMode = 'choice';
+        breakdownChoicePanel.style.display = 'none';
+        breakdownGrid.innerHTML = '';
+        breakdownFinalize.style.display = 'inline-flex';
+        breakdownTitle.textContent = 'Cash & Coins breakdown';
+        breakdownSummary.innerHTML = `Choose denominations for <strong>Cash</strong> and <strong>Coins</strong> so the combined total matches <strong>${formatCurrency(amount)}</strong> before finalizing this move.`;
+        renderCombinedBreakdownEditor();
+        updateBreakdownSummary();
+        breakdownOverlay.classList.add('open');
+        breakdownOverlay.setAttribute('aria-hidden', 'false');
+        breakdownMenu.setAttribute('aria-hidden', 'false');
+        return;
+      }
+
+      activeBreakdownCategory = category;
+      activeBreakdownMode = amount === null ? 'view' : 'edit';
+      if (amount === null) {
+        pendingTransaction = null;
+        workingBreakdown = null;
+      } else {
+        pendingTransaction = {
+          ...pendingTransaction,
+          category,
+          amount,
+          action,
+          note: noteInput.value.trim(),
+        };
+        if (pendingTransaction.editingId && pendingTransaction.originalTransaction) {
+          workingBreakdown = cloneBreakdown(category, pendingTransaction.originalTransaction.breakdown || {});
+        } else {
+          workingBreakdown = emptyBreakdownFor(category);
+        }
+      }
+      const label = category === 'coins' ? 'Coins' : 'Cash';
+      breakdownChoicePanel.style.display = 'none';
+      breakdownTitle.textContent = `${label} breakdown`;
+      updateBreakdownSummary(category);
+      renderBreakdownGrid(category, activeBreakdownMode);
+      breakdownOverlay.classList.add('open');
+      breakdownOverlay.setAttribute('aria-hidden', 'false');
+      breakdownMenu.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeBreakdown() {
+      pendingTransaction = null;
+      workingBreakdown = null;
+      resetWorkingBreakdowns();
+      activeBreakdownCategory = null;
+      activeBreakdownMode = 'view';
+      activeBreakdownContext = null;
+      activeBreakdownSource = null;
+      breakdownChoicePanel.style.display = 'none';
+      breakdownGrid.innerHTML = '';
+      breakdownOverlay.classList.remove('open');
+      breakdownOverlay.setAttribute('aria-hidden', 'true');
+      breakdownMenu.setAttribute('aria-hidden', 'true');
+    }
+
+    function finalizeBreakdown() {
+      if (!pendingTransaction) {
+        closeBreakdown();
+        return;
+      }
+
+      if (activeBreakdownMode === 'choice') {
+        const cashTotal = sumBreakdownCategoryTotals(workingBreakdowns.cash, 'cash');
+        const coinsTotal = sumBreakdownCategoryTotals(workingBreakdowns.coins, 'coins');
+        const totalSelected = cashTotal + coinsTotal;
+        const requested = Number(pendingTransaction.amount.toFixed(2));
+
+        if (totalSelected !== requested) {
+          resetWorkingBreakdowns();
+          renderCombinedBreakdownEditor();
+          updateBreakdownSummary();
+          breakdownSummary.innerHTML = `Pick denominations that total exactly <strong>${formatCurrency(requested)}</strong> across both cash and coins before finalizing this move.`;
+          return;
+        }
+
+        const actionType = pendingTransaction.action;
+        const noteText = pendingTransaction.note || '';
+        const projected = { cash: state.cash, coins: state.coins };
+        if (actionType === 'add') {
+          projected.cash += cashTotal;
+          projected.coins += coinsTotal;
+        } else {
+          projected.cash -= cashTotal;
+          projected.coins -= coinsTotal;
+        }
+
+        if (projected.cash < 0 || projected.coins < 0) {
+          updateDisplay({ text: 'This action would create a negative balance. Adjust the amount or breakdown.', type: 'error' });
+          closeBreakdown();
+          return;
+        }
+
+        const feedbackText = actionType === 'add'
+          ? 'Progress: money added successfully.'
+          : 'Progress: money decreased successfully.';
+        state.cash = Number(projected.cash.toFixed(2));
+        state.coins = Number(projected.coins.toFixed(2));
+        state.breakdown.cash = { ...workingBreakdowns.cash };
+        state.breakdown.coins = { ...workingBreakdowns.coins };
+        const transaction = {
+          id: genId(),
+          action: actionType,
+          category: 'cash',
+          amount: Number(requested.toFixed(2)),
+          note: noteText,
+          breakdown: {
+            cash: { ...workingBreakdowns.cash },
+            coins: { ...workingBreakdowns.coins },
+          },
+          date: new Date().toISOString(),
+        };
+        state.transactions.unshift(transaction);
+        state.lastUpdated = transaction.date;
+        rebuildBreakdownFromTransactions();
+        pendingTransaction = null;
+        workingBreakdown = null;
+        resetWorkingBreakdowns();
+        saveState();
+        closeBreakdown();
+        // refresh UI then show confirmation for adds, otherwise show toast
+        updateDisplay();
+        amountInput.value = '';
+        noteInput.value = '';
+        amountInput.focus();
+        fabMenu.classList.remove('open');
+        fabMenu.setAttribute('aria-hidden', 'true');
+        if (actionType === 'add') {
+          showPostAddOverlay(feedbackText);
+        } else {
+          updateDisplay({ text: feedbackText, type: 'success' });
+        }
+        return;
+      }
+
+      if (!workingBreakdown) {
+        closeBreakdown();
+        return;
+      }
+      const { category, amount, action, note, editingId, originalTransaction } = pendingTransaction;
+      const key = category === 'coins' ? 'coins' : 'cash';
+      const breakdownTotal = getDenominationsForCategory(category).reduce((sum, denom) => sum + (workingBreakdown[denom] || 0) * denom, 0);
+
+      if (breakdownTotal !== Number(amount.toFixed(2))) {
+        workingBreakdown = emptyBreakdownFor(category);
+        renderBreakdownGrid(category, activeBreakdownMode);
+        updateBreakdownSummary(category);
+        breakdownSummary.innerHTML = `Pick denominations that total exactly <strong>${formatCurrency(amount)}</strong> before finalizing this ${category === 'coins' ? 'coin' : 'cash'} move.`;
+        return;
+      }
+
+      if (editingId && originalTransaction) {
+        const projected = { cash: state.cash, coins: state.coins };
+        projected[balanceKey(originalTransaction.category)] -= effectOf(originalTransaction);
+        projected[balanceKey(category)] += action === 'add' ? amount : -amount;
+
+        if (projected.cash < 0 || projected.coins < 0) {
+          updateDisplay({ text: 'That change would make a balance negative. Adjust the amount or type.', type: 'error' });
+          closeBreakdown();
+          return;
+        }
+
+        const originalIndex = state.transactions.findIndex((item) => item.id === editingId);
+        if (originalIndex !== -1) {
+          const updatedTransaction = {
+            ...state.transactions[originalIndex],
+            action,
+            category,
+            amount: Number(amount.toFixed(2)),
+            note,
+            breakdown: { ...workingBreakdown },
+          };
+          state.cash = Number(projected.cash.toFixed(2));
+          state.coins = Number(projected.coins.toFixed(2));
+          state.transactions[originalIndex] = updatedTransaction;
+          state.lastUpdated = new Date().toISOString();
+          rebuildBreakdownFromTransactions();
+          saveState();
+          closeBreakdown();
+          updateDisplay({ text: 'Progress: transaction updated successfully.', type: 'success' });
+          amountInput.value = '';
+          noteInput.value = '';
+          amountInput.focus();
+          fabMenu.classList.remove('open');
+          fabMenu.setAttribute('aria-hidden', 'true');
+          return;
+        }
+      }
+
+      const currentValue = state[key];
+      const newValue = action === 'add' ? currentValue + amount : currentValue - amount;
+
+      if (newValue < 0) {
+        updateDisplay({ text: 'This action would create a negative balance. Adjust the amount.', type: 'error' });
+        closeBreakdown();
+        return;
+      }
+
+      state.breakdown[category] = { ...workingBreakdown };
+      state[key] = Number(newValue.toFixed(2));
+      const transaction = {
+        id: genId(),
+        action,
+        category,
+        amount: Number(amount.toFixed(2)),
+        note,
+        breakdown: { ...workingBreakdown },
+        date: new Date().toISOString(),
+      };
+      state.transactions.unshift(transaction);
+      state.lastUpdated = transaction.date;
+      rebuildBreakdownFromTransactions();
+      pendingTransaction = null;
+      workingBreakdown = null;
+      saveState();
+      closeBreakdown();
+      // refresh UI then show confirmation for adds
+      updateDisplay();
+      amountInput.value = '';
+      noteInput.value = '';
+      amountInput.focus();
+      fabMenu.classList.remove('open');
+      fabMenu.setAttribute('aria-hidden', 'true');
+      if (action === 'add') {
+        showPostAddOverlay('Progress: transaction saved successfully.');
+      } else {
+        updateDisplay({ text: 'Progress: transaction saved successfully.', type: 'success' });
+      }
+    }
+
+    function setEditMessage(text, type) {
+      editMessage.textContent = text || '';
+      editMessage.classList.toggle('error', type === 'error');
+    }
+
+    function openEditModal(id) {
+      const transaction = state.transactions.find((item) => item.id === id);
+      if (!transaction) {
+        return;
+      }
+      editingId = id;
+      editAction.value = transaction.action === 'add' ? 'add' : 'remove';
+      editAmount.value = transaction.amount;
+      editNote.value = transaction.note || '';
+      setEditMessage('');
+      editOverlay.classList.add('open');
+      editOverlay.setAttribute('aria-hidden', 'false');
+      editMenu.setAttribute('aria-hidden', 'false');
+      editAmount.focus();
+    }
+
+    function closeEditModal() {
+      editingId = null;
+      editOverlay.classList.remove('open');
+      editOverlay.setAttribute('aria-hidden', 'true');
+      editMenu.setAttribute('aria-hidden', 'true');
+    }
+
+    function saveEdit() {
+      if (!editingId) {
+        return;
+      }
+      const transaction = state.transactions.find((item) => item.id === editingId);
+      if (!transaction) {
+        closeEditModal();
+        return;
+      }
+
+      const newCategory = transaction.category;
+      const { valid, amount, message } = validateInput(editAmount.value.trim(), newCategory);
+      if (!valid) {
+        editAmount.value = '0';
+        setEditMessage(message, 'error');
+        return;
+      }
+
+      const newAction = editAction.value === 'remove' ? 'remove' : 'add';
+      const changed = {
+        ...transaction,
+        category: newCategory,
+        action: newAction,
+        amount: Number(amount.toFixed(2)),
+        note: editNote.value.trim(),
+      };
+
+      const projected = { cash: state.cash, coins: state.coins };
+      projected[balanceKey(transaction.category)] -= effectOf(transaction);
+      projected[balanceKey(changed.category)] += effectOf(changed);
+
+      if (projected.cash < 0 || projected.coins < 0) {
+        setEditMessage('That change would make a balance negative. Adjust the amount or type.', 'error');
+        return;
+      }
+
+      pendingTransaction = {
+        action: newAction,
+        category: newCategory,
+        amount: Number(amount.toFixed(2)),
+        note: editNote.value.trim(),
+        editingId: transaction.id,
+        originalTransaction: { ...transaction },
+      };
+      workingBreakdown = cloneBreakdown(newCategory, transaction.breakdown || {});
+      activeBreakdownCategory = newCategory;
+      activeBreakdownMode = 'edit';
+      closeEditModal();
+      openBreakdown(newCategory, amount, newAction);
+    }
+
+    function deleteTransaction(id) {
+      const exists = state.transactions.some((item) => item.id === id);
+      if (!exists) {
+        return;
+      }
+      pendingDeleteId = id;
+      confirmOverlay.classList.add('open');
+      confirmOverlay.setAttribute('aria-hidden', 'false');
+      confirmMenu.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeConfirm() {
+      pendingDeleteId = null;
+      confirmOverlay.classList.remove('open');
+      confirmOverlay.setAttribute('aria-hidden', 'true');
+      confirmMenu.setAttribute('aria-hidden', 'true');
+    }
+
+    function performDelete() {
+      const id = pendingDeleteId;
+      const index = state.transactions.findIndex((item) => item.id === id);
+      if (index === -1) {
+        closeConfirm();
+        return;
+      }
+      const transaction = state.transactions[index];
+      const { cash: transactionCash, coins: transactionCoins } = getBreakdownTotals(transaction.breakdown || {});
+      const cashDelta = transaction.action === 'add' ? -transactionCash : transactionCash;
+      const coinDelta = transaction.action === 'add' ? -transactionCoins : transactionCoins;
+      state.cash = Number((state.cash + cashDelta).toFixed(2));
+      state.coins = Number((state.coins + coinDelta).toFixed(2));
+      state.transactions.splice(index, 1);
+      rebuildBreakdownFromTransactions();
+      state.lastUpdated = new Date().toISOString();
+      closeConfirm();
+      if (editingId === id) {
+        closeEditModal();
+      }
+      saveState();
+      updateDisplay({ text: 'Progress: transaction removed successfully.', type: 'success' });
+    }
+
+    addButton.addEventListener('click', () => updateValue('add'));
+    decreaseButton.addEventListener('click', () => updateValue('remove'));
+    amountInput.addEventListener('input', clearMessage);
+    cashBreakdownChoice.addEventListener('click', () => {
+      if (pendingTransaction?.amount === undefined) {
+        return;
+      }
+      const { valid, amount, message } = validateInput(pendingTransaction.amount, 'cash');
+      if (!valid) {
+        amountInput.value = '0';
+        updateDisplay({ text: message, type: 'error' });
+        closeBreakdown();
+        return;
+      }
+      openBreakdown('cash', amount, pendingTransaction.action);
+    });
+    coinsBreakdownChoice.addEventListener('click', () => {
+      if (pendingTransaction?.amount === undefined) {
+        return;
+      }
+      const { valid, amount, message } = validateInput(pendingTransaction.amount, 'coins');
+      if (!valid) {
+        amountInput.value = '0';
+        updateDisplay({ text: message, type: 'error' });
+        closeBreakdown();
+        return;
+      }
+      openBreakdown('coins', amount, pendingTransaction.action);
+    });
+    categoryBreakdownButtons.forEach((button) => {
+      button.addEventListener('click', () => openBreakdown(button.dataset.category));
+    });
+    if (totalBreakdownButton) {
+      totalBreakdownButton.addEventListener('click', () => openCombinedBreakdownView('balance'));
+    }
+    breakdownClose.addEventListener('click', closeBreakdown);
+    breakdownFinalize.addEventListener('click', finalizeBreakdown);
+    breakdownOverlay.addEventListener('click', (event) => {
+      if (event.target === breakdownOverlay) {
+        closeBreakdown();
+      }
+    });
+    categorySelect.addEventListener('change', clearMessage);
+    historySearch.addEventListener('input', renderHistory);
+    clearHistoryBtn.addEventListener('click', clearAllHistory);
+    editSave.addEventListener('click', saveEdit);
+    editDelete.addEventListener('click', () => {
+      if (editingId) {
+        deleteTransaction(editingId);
+      }
+    });
+    editAmount.addEventListener('input', () => setEditMessage(''));
+    editClose.addEventListener('click', closeEditModal);
+    editOverlay.addEventListener('click', (event) => {
+      if (event.target === editOverlay) {
+        closeEditModal();
+      }
+    });
+    confirmCancel.addEventListener('click', closeConfirm);
+    confirmDelete.addEventListener('click', performDelete);
+    confirmOverlay.addEventListener('click', (event) => {
+      if (event.target === confirmOverlay) {
+        closeConfirm();
+      }
+    });
+
+    // Post-add confirmation overlay helpers
+    function showPostAddOverlay(text) {
+      if (!postAddOverlay || !postAddMenu) return;
+      postAddText.textContent = text || 'Transaction saved.';
+      postAddOverlay.classList.add('open');
+      postAddOverlay.setAttribute('aria-hidden', 'false');
+      postAddMenu.setAttribute('aria-hidden', 'false');
+    }
+
+    function closePostAddOverlay() {
+      if (!postAddOverlay || !postAddMenu) return;
+      postAddOverlay.classList.remove('open');
+      postAddOverlay.setAttribute('aria-hidden', 'true');
+      postAddMenu.setAttribute('aria-hidden', 'true');
+    }
+
+    postAddNewBtn?.addEventListener('click', () => {
+      closePostAddOverlay();
+      // Open the new transaction form for another entry
+      fabOverlay.classList.add('open');
+      fabOverlay.setAttribute('aria-hidden', 'false');
+      fabMenu.setAttribute('aria-hidden', 'false');
+      amountInput.value = '';
+      noteInput.value = '';
+      amountInput.focus();
+    });
+
+    postAddCloseBtn?.addEventListener('click', () => {
+      closePostAddOverlay();
+    });
+
+    postAddOverlay?.addEventListener('click', (event) => {
+      if (event.target === postAddOverlay) {
+        closePostAddOverlay();
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') {
+        return;
+      }
+      if (confirmOverlay.classList.contains('open')) {
+        closeConfirm();
+      } else if (editOverlay.classList.contains('open')) {
+        closeEditModal();
+      }
+    });
+
+    fabButton.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isOpen = fabOverlay.classList.toggle('open');
+      fabOverlay.setAttribute('aria-hidden', String(!isOpen));
+      fabMenu.setAttribute('aria-hidden', String(!isOpen));
+      if (isOpen) {
+        amountInput.focus();
+      }
+    });
+
+    function closeFabMenu() {
+      fabOverlay.classList.remove('open');
+      fabOverlay.setAttribute('aria-hidden', 'true');
+      fabMenu.setAttribute('aria-hidden', 'true');
+    }
+
+    fabClose.addEventListener('click', (event) => {
+      event.stopPropagation();
+      closeFabMenu();
+    });
+
+    fabOverlay.addEventListener('click', (event) => {
+      if (event.target === fabOverlay) {
+        closeFabMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && fabOverlay.classList.contains('open')) {
+        fabOverlay.classList.remove('open');
+        fabOverlay.setAttribute('aria-hidden', 'true');
+        fabMenu.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && fabMenu.classList.contains('open')) {
+        fabMenu.classList.remove('open');
+        fabMenu.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    // ── Theme ──
+    const THEME_KEY = 'moneyTrackerTheme';
+    const ALL_THEMES = ['dark', 'light', 'purple', 'sunset', 'forest', 'rosegold', 'cyberpunk', 'ocean'];
+    const settingsBtn = document.getElementById('settingsBtn');
+    const settingsOverlay = document.getElementById('settingsOverlay');
+
+    function applyTheme(theme) {
+      // Remove all theme classes then apply chosen one
+      document.documentElement.classList.remove(...ALL_THEMES);
+      if (theme !== 'dark') {
+        document.documentElement.classList.add(theme);
+      }
+      // Update color-scheme meta for status bar
+      const isDark = !['light', 'rosegold', 'ocean'].includes(theme);
+      document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+      // Mark active button
+      document.querySelectorAll('.theme-opt[data-theme]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.theme === theme);
+      });
+      localStorage.setItem(THEME_KEY, theme);
+    }
+
+    // Load saved theme on startup
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+
+    // Wire up all theme buttons
+    document.querySelectorAll('.theme-opt[data-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+    });
+
+    settingsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = settingsOverlay.classList.toggle('open');
+      settingsOverlay.setAttribute('aria-hidden', String(!isOpen));
+    });
+
+    settingsOverlay.addEventListener('click', (e) => {
+      if (e.target === settingsOverlay) {
+        settingsOverlay.classList.remove('open');
+        settingsOverlay.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && settingsOverlay.classList.contains('open')) {
+        settingsOverlay.classList.remove('open');
+        settingsOverlay.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    // ── Category tab switcher ──
+    const catTabs = document.querySelectorAll('.cat-tab');
+    catTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        catTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        categorySelect.value = tab.dataset.value;
+        clearMessage();
+      });
+    });
+
+    // ── Calculator ──
+    (function () {
+      const toggleBtn = document.getElementById('calcToggleBtn');
+      const panel     = document.getElementById('calcPanel');
+      const display   = document.getElementById('calcDisplay');
+      const expr      = document.getElementById('calcExpr');
+      const useBtn    = document.getElementById('calcUseBtn');
+
+      let currentVal  = '0';
+      let operator    = null;   // pending operator
+      let prevVal     = null;   // left-hand operand (string)
+      let justEvaled  = false;  // did we just press =?
+
+      function updateDisplay() {
+        display.textContent = currentVal.length > 12
+          ? parseFloat(currentVal).toExponential(4)
+          : currentVal;
+      }
+
+      function setExpr(str) {
+        expr.textContent = str || '';
+      }
+
+      function applyOp(a, op, b) {
+        const x = parseFloat(a), y = parseFloat(b);
+        switch (op) {
+          case '+': return x + y;
+          case '−': return x - y;
+          case '×': return x * y;
+          case '÷': return y !== 0 ? x / y : 'Error';
+        }
+      }
+
+      function pressDigit(d) {
+        if (justEvaled) { currentVal = d; justEvaled = false; return; }
+        if (d === '.' && currentVal.includes('.')) return;
+        currentVal = (currentVal === '0' && d !== '.') ? d : currentVal + d;
+        if (currentVal.length > 15) currentVal = currentVal.slice(0, 15);
+      }
+
+      function pressOp(op) {
+        if (op === 'clear') {
+          currentVal = '0'; prevVal = null; operator = null;
+          justEvaled = false; setExpr(''); updateDisplay(); return;
+        }
+        if (op === '=') {
+          if (operator && prevVal !== null) {
+            const result = applyOp(prevVal, operator, currentVal);
+            setExpr(`${prevVal} ${operator} ${currentVal} =`);
+            currentVal = result === 'Error' ? 'Error' : String(parseFloat(result.toFixed(10)));
+            operator = null; prevVal = null; justEvaled = true;
+          }
+          updateDisplay(); return;
+        }
+        // +, −, ×, ÷
+        if (operator && prevVal !== null && !justEvaled) {
+          const result = applyOp(prevVal, operator, currentVal);
+          if (result !== 'Error') {
+            currentVal = String(parseFloat(result.toFixed(10)));
+          }
+        }
+        setExpr(`${currentVal} ${op}`);
+        prevVal = currentVal;
+        operator = op;
+        justEvaled = false;
+        currentVal = '0';
+        updateDisplay();
+      }
+
+      panel.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-calc]');
+        if (!btn) return;
+        const val = btn.dataset.calc;
+        const ops = ['+', '−', '×', '÷', '=', 'clear'];
+        if (ops.includes(val)) { pressOp(val); }
+        else { pressDigit(val); }
+        updateDisplay();
+      });
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = panel.classList.toggle('open');
+        panel.setAttribute('aria-hidden', String(!open));
+        toggleBtn.classList.toggle('active', open);
+        toggleBtn.setAttribute('aria-label', open ? 'Close calculator' : 'Open calculator');
+      });
+
+      useBtn.addEventListener('click', () => {
+        const val = parseFloat(currentVal);
+        if (!isNaN(val) && val >= 0) {
+          amountInput.value = parseFloat(val.toFixed(2));
+          amountInput.dispatchEvent(new Event('input'));
+          panel.classList.remove('open');
+          panel.setAttribute('aria-hidden', 'true');
+          toggleBtn.classList.remove('active');
+          toggleBtn.setAttribute('aria-label', 'Open calculator');
+        }
+      });
+
+      // Close calc when FAB menu closes
+      document.getElementById('fabClose').addEventListener('click', () => {
+        panel.classList.remove('open');
+        panel.setAttribute('aria-hidden', 'true');
+        toggleBtn.classList.remove('active');
+      });
+    })();
+
+    loadState();
+    updateDisplay();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js').catch((error) => {
+          console.warn('Service worker registration failed:', error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
